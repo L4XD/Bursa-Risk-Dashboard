@@ -7,6 +7,8 @@ from scipy.stats import norm
 
 st.set_page_config(page_title="Bursa Risk Dashboard", layout="wide")
 st.title("Bursa Portfolio Risk Dashboard")
+st.write("Interactive risk analysis of a Bursa Malaysia portfolio. Adjust the weights in the sidebar to see how volatility, VaR, drawdown and Sharpe ratio respond.")
+
 
 names = {"1155.KL": "Maybank", "1295.KL": "Public Bank",
          "5347.KL": "Tenaga", "1023.KL": "CIMB"}
@@ -84,5 +86,28 @@ for i in range(4):
 fig3.colorbar(im)
 fig3.tight_layout()
 st.pyplot(fig3)
+
+with st.expander("Methodology and limitations"):
+    st.markdown("""
+**Data:** Daily closing prices from Yahoo Finance (not adjusted for the user's own trading costs).
+
+**Returns:** Simple daily percentage changes. Portfolio return is the weighted sum of stock returns, assuming daily rebalancing to the chosen weights.
+
+**Volatility:** Standard deviation of daily returns x √252 (trading days per year).
+
+**Sharpe ratio:** (annualised return - risk-free rate) / annualised volatility. The risk-free rate is a user input.
+
+**Historical VaR:** The 5th and 1st percentile of actual daily portfolio returns.
+
+**Parametric VaR:** Assumes normally distributed returns: mean + z x standard deviation.
+
+**Maximum drawdown:** Largest peak-to-trough fall in cumulative portfolio value.
+
+**Limitations:**
+- Past returns do not predict future losses.
+- VaR says nothing about how bad losses can be beyond the threshold.
+- Parametric VaR understates tail risk because real returns have fat tails.
+- Four large-cap stocks is a small, concentrated sample, and no transaction costs or dividends are modelled.
+""")
 
 st.caption("Historical data from Yahoo Finance. For educational use, not investment advice.")
